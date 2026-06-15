@@ -1,0 +1,29 @@
+{% extends "books/base.html" %}
+{% block content %}
+<div class="detail-card">
+    <h2>{{ book.title }}</h2>
+
+    <div class="detail-stats">
+        <div class="stat-item">
+            <div class="val stars">★ {{ book.rate }}</div>
+            <div class="lbl">Rating</div>
+        </div>
+        <div class="stat-item">
+            <div class="val">{{ book.views }}</div>
+            <div class="lbl">Views</div>
+        </div>
+        <div class="stat-item">
+            <div class="val" style="font-size:0.9rem;">{{ book.created_at|date:"M d, Y" }}</div>
+            <div class="lbl">Added On</div>
+        </div>
+    </div>
+
+    <p class="desc">{{ book.desc|default:"No description provided." }}</p>
+
+    <div style="display:flex;gap:0.8rem;margin-top:1.5rem;">
+        <a href="{% url 'book_edit' book.id %}" class="btn btn-warning">✏️ Edit</a>
+        <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">🗑 Delete</a>
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">← Back</a>
+    </div>
+</div>
+{% endblock %}

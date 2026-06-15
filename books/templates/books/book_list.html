@@ -1,0 +1,34 @@
+{% extends "books/base.html" %}
+{% block content %}
+<div class="page-header">
+    <h2>All Books</h2>
+    <a href="{% url 'book_create' %}" class="btn btn-primary">+ Add Book</a>
+</div>
+
+{% if books %}
+<div class="book-grid">
+    {% for book in books %}
+    <div class="book-card">
+        <h3><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></h3>
+        <p style="color:#64748b;font-size:0.85rem;margin-top:0.4rem;">
+            {{ book.desc|truncatewords:12|default:"No description." }}
+        </p>
+        <div class="meta">
+            <span class="stars">★ {{ book.rate }}</span>
+            <span class="views-badge">👁 {{ book.views }} views</span>
+        </div>
+        <div class="actions">
+            <a href="{% url 'book_edit' book.id %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="icon">📭</div>
+    <p>No books added yet.</p>
+    <a href="{% url 'book_create' %}" class="btn btn-primary">Add your first book</a>
+</div>
+{% endif %}
+{% endblock %}
