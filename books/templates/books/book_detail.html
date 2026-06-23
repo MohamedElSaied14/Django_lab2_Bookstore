@@ -3,6 +3,13 @@
 <div class="detail-card">
     <h2>{{ book.title }}</h2>
 
+    <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 1.2rem; align-items: center;">
+        <span style="font-size: 0.85rem; color: #64748b; margin-right: 0.5rem;">By: <strong>{{ book.user.username }}</strong></span>
+        {% for cat in book.categories.all %}
+            <span style="background: #f1f5f9; color: #475569; font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 6px; font-weight: 500; border: 1px solid #e2e8f0;">{{ cat.name }}</span>
+        {% endfor %}
+    </div>
+
     <div class="detail-stats">
         <div class="stat-item">
             <div class="val stars">★ {{ book.rate }}</div>
@@ -19,6 +26,17 @@
     </div>
 
     <p class="desc">{{ book.desc|default:"No description provided." }}</p>
+
+    {% if book.isbn %}
+    <div style="margin-top: 1.5rem; padding: 1.2rem; background: #e0f2fe; border-left: 4px solid #0284c7; border-radius: 6px;">
+        <h4 style="color: #0369a1; margin-bottom: 0.5rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px;">ISBN Metadata (Auto-Generated)</h4>
+        <div style="font-size: 0.9rem; color: #0c4a6e; display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1.5rem;">
+            <span><strong>ISBN Number:</strong></span> <span>{{ book.isbn.isbn_number }}</span>
+            <span><strong>ISBN Book Title:</strong></span> <span>{{ book.isbn.book_title }}</span>
+            <span><strong>ISBN Author Title:</strong></span> <span>{{ book.isbn.author_title }}</span>
+        </div>
+    </div>
+    {% endif %}
 
     <div style="display:flex;gap:0.8rem;margin-top:1.5rem;">
         <a href="{% url 'book_edit' book.id %}" class="btn btn-warning">✏️ Edit</a>

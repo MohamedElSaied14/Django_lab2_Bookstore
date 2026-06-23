@@ -13,10 +13,22 @@
         <p style="color:#64748b;font-size:0.85rem;margin-top:0.4rem;">
             {{ book.desc|truncatewords:12|default:"No description." }}
         </p>
-        <div class="meta">
-            <span class="stars">★ {{ book.rate }}</span>
-            <span class="views-badge">👁 {{ book.views }} views</span>
+        <div class="meta" style="flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; width: 100%;">
+            <div>
+                <span class="stars">★ {{ book.rate }}</span>
+                <span class="views-badge">👁 {{ book.views }} views</span>
+            </div>
+            <div style="font-size: 0.8rem; color: #475569;">
+                By: <strong>{{ book.user.username }}</strong>
+            </div>
         </div>
+        {% if book.categories.all %}
+        <div style="margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.3rem;">
+            {% for cat in book.categories.all %}
+                <span style="background: #e2e8f0; color: #475569; font-size: 0.75rem; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 500;">{{ cat.name }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
         <div class="actions">
             <a href="{% url 'book_edit' book.id %}" class="btn btn-warning">Edit</a>
             <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">Delete</a>

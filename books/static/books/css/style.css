@@ -204,3 +204,68 @@ nav a.brand span { color: #fbbf24; }
 }
 .messages .success { background: #d1fae5; color: #065f46; }
 .messages .error { background: #fee2e2; color: #991b1b; }
+
+/* ── CHECKBOX LIST ── */
+.form-checkbox-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0.2rem 0;
+}
+.form-checkbox-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    background: #f1f5f9;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+}
+.form-checkbox-list li label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-weight: 500;
+}
+.form-checkbox-list li input[type="checkbox"] {
+    margin: 0;
+    cursor: pointer;
+}
+
+/* ── NAV AUTH ACTIONS ── */
+.nav-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+.nav-user {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+.nav-user span {
+    font-weight: 600;
+    color: #fbbf24;
+}
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.nav-link:hover {
+    color: #cbd5e1;
+}
+.nav-link.btn-nav {
+    background: #3b82f6;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+}
+.nav-link.btn-nav:hover {
+    background: #2563eb;
+    color: #fff;
+}
+

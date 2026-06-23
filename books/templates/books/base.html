@@ -11,6 +11,19 @@
 
 <nav>
     <a href="{% url 'book_list' %}" class="brand">📚 Book<span>Store</span></a>
+    <div class="nav-actions">
+        {% if user.is_authenticated %}
+            <span class="nav-user">Welcome, <span>{{ user.username }}</span></span>
+            <a href="{% url 'book_create' %}" class="nav-link btn-nav">+ Create Book</a>
+            <form action="{% url 'logout' %}" method="post" style="display: inline; margin: 0; padding: 0;">
+                {% csrf_token %}
+                <button type="submit" class="nav-link" style="background: none; border: none; font: inherit; cursor: pointer; padding: 0;">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}" class="nav-link">Login</a>
+            <a href="{% url 'signup' %}" class="nav-link btn-nav">Sign Up</a>
+        {% endif %}
+    </div>
 </nav>
 
 <div class="container">
